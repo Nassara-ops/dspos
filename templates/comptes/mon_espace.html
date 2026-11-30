@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block titre %}Mon espace · DSPOS{% endblock %}
+
+{% block contenu %}
+<h1>Mon espace</h1>
+<p>Bonjour {{ user.nom_complet }} (compte {{ user.get_type_compte_display|lower }}).</p>
+<p><em>Page provisoire : l'espace porteur arrive à l'étape 6 et l'espace sponsor à l'étape 7.</em></p>
+{% endblock %}

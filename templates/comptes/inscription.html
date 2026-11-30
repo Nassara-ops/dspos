@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titre %}Créer un compte · DSPOS{% endblock %}
+
+{% block contenu %}
+<h1>Créer un compte</h1>
+<p>Le type de compte est définitif. Pour être à la fois porteur et sponsor, créez deux comptes.</p>
+
+<form method="post">
+  {% csrf_token %}
+
+  <fieldset>
+    <legend>Informations communes</legend>
+    {% include "comptes/_champ.html" with champ=form.type_compte %}
+    {% include "comptes/_champ.html" with champ=form.nom_complet %}
+    {% include "comptes/_champ.html" with champ=form.email %}
+    {% include "comptes/_champ.html" with champ=form.mot_de_passe %}
+  </fieldset>
+
+  <fieldset id="bloc-porteur">
+    <legend>Si porteur de projet</legend>
+    {% include "comptes/_champ.html" with champ=form.type_porteur %}
+    {% include "comptes/_champ.html" with champ=form.nom_organisation %}
+    {% include "comptes/_champ.html" with champ=form.universite %}
+    {% include "comptes/_champ.html" with champ=form.ville %}
+    {% include "comptes/_champ.html" with champ=form.description %}
+  </fieldset>
+
+  <fieldset id="bloc-sponsor">
+    <legend>Si sponsor (vérification renforcée)</legend>
+    {% include "comptes/_champ.html" with champ=form.type_sponsor %}
+
+    <div id="bloc-entreprise">
+      <p>Entreprise ou institution : le matricule fiscal sera vérifié par un administrateur.</p>
+      {% include "comptes/_champ.html" with champ=form.nom_officiel %}
+      {% include "comptes/_champ.html" with champ=form.matricule_fiscal %}
+      {% include "comptes/_champ.html" with champ=form.site_web %}
+    </div>
+
+    <div id="bloc-particulier">
+      <p>Particulier (mécène)</p>
+      {% include "comptes/_champ.html" with champ=form.telephone %}
+      {% include "comptes/_champ.html" with champ=form.profession %}
+    </div>
+
+    {% include "comptes/_champ.html" with champ=form.linkedin %}
+    {% include "comptes/_champ.html" with champ=form.domaines %}
+    {% include "comptes/_champ.html" with champ=form.budget_min %}
+    {% include "comptes/_champ.html" with champ=form.budget_max %}
+  </fieldset>
+
+  <button type="submit">Créer mon compte</button>
+  <p>Après l'envoi, votre compte sera en attente de validation par un administrateur.</p>
+</form>
+<p>Déjà inscrit ? <a href="{% url 'comptes:connexion' %}">Se connecter</a></p>
+{% endblock %}
+
+{% block js %}<script src="{% static 'js/inscription.js' %}"></script>{% endblock %}

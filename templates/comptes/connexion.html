@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titre %}Connexion · DSPOS{% endblock %}
+
+{% block contenu %}
+<h1>Se connecter</h1>
+
+<form method="post">
+  {% csrf_token %}
+  {% for erreur in form.non_field_errors %}
+    <p class="erreur" role="alert">⚠ {{ erreur }}</p>
+  {% endfor %}
+  {% include "comptes/_champ.html" with champ=form.email %}
+  {% include "comptes/_champ.html" with champ=form.type_compte %}
+  {% include "comptes/_champ.html" with champ=form.mot_de_passe %}
+  <button type="submit">Se connecter</button>
+</form>
+<p>Pas encore de compte ? <a href="{% url 'comptes:inscription' %}">S'inscrire</a></p>
+{% endblock %}

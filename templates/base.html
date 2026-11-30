@@ -1,0 +1,31 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}DSPOS{% endblock %}</title>
+</head>
+<body>
+  <header>
+    <a href="{% url 'accueil' %}"><strong>DSPOS</strong></a>
+    <nav>
+      {% if user.is_authenticated %}
+        <a href="{% url 'comptes:mon_espace' %}">Mon espace</a>
+        <form method="post" action="{% url 'comptes:deconnexion' %}" style="display:inline">
+          {% csrf_token %}
+          <button type="submit">Se déconnecter</button>
+        </form>
+      {% else %}
+        <a href="{% url 'comptes:connexion' %}">Se connecter</a>
+        <a href="{% url 'comptes:inscription' %}">S'inscrire</a>
+      {% endif %}
+    </nav>
+  </header>
+  <hr>
+  <main>
+    {% block contenu %}{% endblock %}
+  </main>
+  <script src="{% static 'js/mot_de_passe.js' %}"></script>
+  {% block js %}{% endblock %}
+</body>
+</html>

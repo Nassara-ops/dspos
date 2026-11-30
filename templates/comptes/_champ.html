@@ -1,0 +1,16 @@
+<div class="champ">
+  {{ champ.label_tag }}
+  {% if champ.field.widget.input_type == "password" %}
+    <span class="mot-de-passe">
+      {{ champ }}
+      <button type="button" class="oeil" data-cible="{{ champ.id_for_label }}"
+              aria-pressed="false" aria-label="Afficher le mot de passe" hidden>Afficher</button>
+    </span>
+  {% else %}
+    {{ champ }}
+  {% endif %}
+  {% if champ.help_text %}<small>{{ champ.help_text }}</small>{% endif %}
+  {% for erreur in champ.errors %}
+    <p class="erreur" role="alert">⚠ {{ erreur }}</p>
+  {% endfor %}
+</div>

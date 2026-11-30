@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titre %}Inscription envoyée · DSPOS{% endblock %}
+
+{% block contenu %}
+<h1>Inscription envoyée</h1>
+<p>Votre compte est en attente de validation par un administrateur.
+   Vous pourrez vous connecter dès qu'il sera validé.</p>
+<p><a href="{% url 'accueil' %}">Retour à l'accueil</a></p>
+{% endblock %}
