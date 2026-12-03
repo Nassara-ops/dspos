@@ -131,3 +131,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 AUTH_USER_MODEL = "comptes.Utilisateur"
 AUTHENTICATION_BACKENDS = ["comptes.backends.EmailTypeBackend"]
 LOGIN_URL = "comptes:connexion"
+ADMIN_URL = "gestion-dspos-x7k2/"  # adresse dédiée, jamais liée depuis le site public
+# Les emails s'affichent dans le terminal (démonstration, aucun coût).
+# Pour envoyer de vrais emails, remplacer EMAIL_BACKEND par le backend SMTP (voir le README).
+EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+DEFAULT_FROM_EMAIL = "DSPOS <no-reply@dspos.tn>"
+PASSWORD_RESET_TIMEOUT = 3600  # le lien de réinitialisation expire après 1 heure

@@ -1,0 +1,186 @@
+/* ==========================================================================
+   DSPOS · Charte graphique (Objectif 2, section 3)
+   Violet #5B2A9E · Lavande #F4F0FA · Noir #14111A · Rouge (erreurs uniquement)
+   Police Inter hébergée localement (licence SIL OFL), mobile d'abord.
+   ========================================================================== */
+
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/inter-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 800; font-display: swap;
+  src: url("../fonts/inter-latin-800-normal.woff2") format("woff2"); }
+
+:root {
+  --violet: #5B2A9E;
+  --violet-fonce: #47207D;
+  --lavande: #F4F0FA;
+  --blanc: #FFFFFF;
+  --noir: #14111A;
+  --rouge: #C62828;
+  --vert: #1E7B4A;
+  --orange: #B45309;
+  --texte-secondaire: #5A5566;
+  --bordure: #DDD6EA;
+  --bordure-champ: #7C7490;
+  --fond-erreur: #FDECEC;
+  --fond-valide: #E7F5EC;
+  --fond-attente: #FFF7ED;
+  --rayon: 12px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+/* Sans cette règle, display:flex d'un composant écraserait l'attribut hidden. */
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px; font-weight: 400; line-height: 1.5;
+  color: var(--noir); background: var(--blanc);
+}
+img, svg { max-width: 100%; }
+a { color: var(--violet); }
+a:hover { color: var(--violet-fonce); }
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 12px; }
+h1 { font-size: 1.75rem; font-weight: 800; }   /* 28 px sur téléphone */
+h2 { font-size: 1.5rem; font-weight: 700; }    /* 24 px */
+h3 { font-size: 1.125rem; font-weight: 600; }  /* 18 px */
+@media (min-width: 768px) { h1 { font-size: 2rem; } } /* 32 px */
+p { margin: 0 0 12px; }
+.secondaire, small { color: var(--texte-secondaire); font-size: 0.8125rem; } /* 13 px */
+.chapeau { font-size: 1.125rem; color: var(--texte-secondaire); max-width: 42rem; }
+
+/* Focus toujours visible (navigation au clavier) */
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+
+.lien-evitement { position: absolute; left: -9999px; top: 8px; z-index: 100; }
+.lien-evitement:focus { left: 8px; background: var(--blanc); padding: 10px 14px; border-radius: 8px; }
+
+.conteneur { width: 100%; max-width: 70rem; margin-inline: auto; padding-inline: 16px; }
+.section { padding-block: 32px; }
+
+/* ---------- Boutons (zones cliquables de 44 px minimum) ---------- */
+.bouton, button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 10px 20px;
+  font: 700 0.9375rem/1.2 "Inter", system-ui, sans-serif; /* 15 px */
+  color: var(--blanc); background: var(--violet);
+  border: 2px solid var(--violet); border-radius: 10px;
+  text-decoration: none; text-align: center; cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+.bouton:hover, button:hover { background: var(--violet-fonce); border-color: var(--violet-fonce); color: var(--blanc); }
+.bouton-secondaire { color: var(--violet); background: var(--blanc); }
+.bouton-secondaire:hover { color: var(--violet-fonce); background: var(--lavande); border-color: var(--violet); }
+.bouton-danger { background: var(--rouge); border-color: var(--rouge); }
+.bouton-danger:hover { background: #A01F1F; border-color: #A01F1F; }
+.icone { flex: none; }
+
+/* ---------- En-tête et menu ---------- */
+.entete { background: var(--blanc); border-bottom: 3px solid var(--violet); }
+.entete-interne { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 64px; }
+.logo { font-size: 1.5rem; font-weight: 800; color: var(--violet); text-decoration: none; }
+.burger { padding: 8px 12px; color: var(--violet); background: var(--blanc); }
+.burger:hover { background: var(--lavande); color: var(--violet); }
+.burger[aria-expanded="true"] .ico-menu, .burger[aria-expanded="false"] .ico-fermer { display: none; }
+.menu { flex-basis: 100%; padding-bottom: 12px; }
+.liens, .liens-pied { list-style: none; margin: 0; padding: 0; }
+.liens a { display: block; padding: 12px 4px; font-weight: 600; color: var(--noir); text-decoration: none; }
+.liens a:hover { color: var(--violet); }
+.liens a[aria-current="page"] { color: var(--violet); box-shadow: inset 0 -3px 0 var(--violet); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.formulaire-en-ligne { display: inline; margin: 0; max-width: none; }
+
+@media (max-width: 767px) {
+  .js .menu:not(.ouvert) { display: none; }
+}
+@media (min-width: 768px) {
+  .burger { display: none; }
+  .menu { flex: 1; flex-basis: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 0 0 24px; }
+  .liens { display: flex; gap: 20px; }
+  .liens a { padding: 20px 2px; }
+  .actions { margin-top: 0; }
+}
+
+/* ---------- Pied de page (fond sombre : texte blanc, jamais violet) ---------- */
+.pied { margin-top: 48px; padding: 28px 0; background: var(--noir); color: var(--blanc); }
+.pied a { color: var(--blanc); }
+.pied a:hover { color: var(--blanc); text-decoration: none; }
+.pied-interne { display: grid; gap: 12px; }
+.liens-pied { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.liens-pied a { display: inline-block; padding: 8px 0; }
+.pied .petit { margin: 0; font-size: 0.8125rem; }
+
+/* ---------- Accueil et pages d'information ---------- */
+.hero { background: var(--lavande); padding-block: 40px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+.grille-etapes, .grille-projets { display: grid; gap: 16px; }
+@media (min-width: 640px) { .grille-projets { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 768px) { .grille-etapes { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1024px) { .grille-projets { grid-template-columns: repeat(3, 1fr); } }
+
+.carte { background: var(--blanc); border: 1px solid var(--bordure); border-radius: 14px; padding: 20px; box-shadow: 0 1px 2px rgba(20, 17, 26, .06); }
+.carte h3 { margin-bottom: 6px; }
+.numero { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-bottom: 8px; border-radius: 50%; background: var(--violet); color: var(--blanc); font-weight: 700; }
+
+.carte-projet { display: flex; flex-direction: column; gap: 4px; }
+.carte-projet .bouton { margin-top: auto; width: 100%; }
+.carte-projet .meta { margin: 0; font-size: 0.8125rem; color: var(--texte-secondaire); }
+.carte-projet .etiquettes { margin-bottom: 4px; }
+.etiquette { display: inline-block; margin-right: 6px; padding: 2px 10px; font-size: 0.8125rem; font-weight: 600; color: var(--violet); background: var(--lavande); border-radius: 999px; }
+.vide { padding: 32px 20px; text-align: center; color: var(--texte-secondaire); background: var(--lavande); border-radius: 14px; }
+.liste-etapes { padding-left: 1.25rem; }
+.liste-etapes li { margin-bottom: 8px; }
+.entete-section { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+
+/* Pastilles de statut (étapes suivantes) : couleur + texte, jamais la couleur seule */
+.badge { display: inline-block; padding: 2px 10px; font-size: 0.8125rem; font-weight: 600; border-radius: 999px; }
+.badge-valide { color: var(--vert); background: var(--fond-valide); }
+.badge-attente { color: var(--orange); background: var(--fond-attente); }
+.badge-refuse { color: var(--rouge); background: var(--fond-erreur); }
+
+/* ---------- Formulaires (étiquettes visibles, erreurs avec texte et icône) ---------- */
+main form { max-width: 28rem; }
+.formulaire-large { max-width: none; }
+fieldset { margin: 0 0 20px; padding: 16px 20px 4px; border: 1px solid var(--bordure); border-radius: 14px; background: var(--blanc); min-width: 0; }
+legend { padding: 0 8px; font-weight: 700; }
+
+.champ { margin-bottom: 16px; }
+.champ > label { display: block; margin-bottom: 6px; font-weight: 600; }
+.champ input:not([type="radio"]):not([type="checkbox"]), .champ select, .champ textarea {
+  width: 100%; min-height: 44px; padding: 10px 12px;
+  font: inherit; color: var(--noir); background: var(--blanc);
+  border: 1px solid var(--bordure-champ); border-radius: 10px;
+}
+.champ textarea { min-height: 96px; resize: vertical; }
+.champ input:focus-visible, .champ select:focus-visible, .champ textarea:focus-visible { border-color: var(--violet); outline-offset: 1px; }
+.champ div > label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 400; cursor: pointer; }
+.champ input[type="radio"], .champ input[type="checkbox"] { width: 20px; height: 20px; flex: none; accent-color: var(--violet); }
+.champ small { display: block; margin-top: 4px; }
+
+.mot-de-passe { display: flex; gap: 8px; }
+.mot-de-passe input { flex: 1; min-width: 0; }
+.oeil { padding: 8px 14px; color: var(--violet); background: var(--blanc); }
+.oeil:hover { color: var(--violet-fonce); background: var(--lavande); border-color: var(--violet); }
+
+.erreur { margin: 6px 0 0; font-size: 0.9375rem; font-weight: 600; color: var(--rouge); }
+form > .erreur { padding: 12px 14px; margin: 0 0 16px; background: var(--fond-erreur); border: 1px solid var(--rouge); border-radius: 10px; }
+
+/* Inscription : deux colonnes sur grand écran (infos communes | infos du type choisi) */
+@media (min-width: 900px) {
+  .js .formulaire-inscription { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; align-items: start; max-width: 64rem; }
+  .js .formulaire-inscription > .bloc-commun { grid-column: 1; grid-row: 1; }
+  .js .formulaire-inscription > #bloc-porteur, .js .formulaire-inscription > #bloc-sponsor { grid-column: 2; grid-row: 1; }
+  .js .formulaire-inscription > .actions-formulaire { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bouton, button { transition: none; }
+}

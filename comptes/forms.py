@@ -1,7 +1,14 @@
 from django import forms
+from django.conf import settings
 from django.contrib.auth import authenticate, password_validation
+from django.contrib.auth.tokens import default_token_generator
 from django.core.exceptions import ValidationError
+from django.core.mail import send_mail
 from django.db import transaction
+from django.template.loader import render_to_string
+from django.urls import reverse
+from django.utils.encoding import force_bytes
+from django.utils.http import urlsafe_base64_encode
 
 from projets.models import GOUVERNORATS
 
@@ -173,3 +180,48 @@ class ConnexionForm(forms.Form):
             raise ValidationError("Votre compte est suspendu.")
         self.utilisateur = utilisateur
         return donnees
+
+
+class MotDePasseOublieForm(forms.Form):
+    """Demande de lien de réinitialisation : email + type de compte, comme à la connexion (RG13)."""
+    email = forms.EmailField(label="Email")
+    type_compte = forms.ChoiceField(label="Type de compte", choices=CHOIX_TYPE_COMPTE)
+
+    def clean_email(self):
+        return self.cleaned_data["email"].strip().lower()
+
+    def envoyer_lien(self, request):
+        """Envoie le lien si le compte existe. Ne révèle jamais si le compte existe ou non."""
+        try:
+            utilisateur = Utilisateur.objects.get(
+                email=self.cleaned_data["email"], type_compte=self.cleaned_data["type_compte"])
+        except Utilisateur.DoesNotExist:
+            return
+        uid = urlsafe_base64_encode(force_bytes(utilisateur.pk))
+        jeton = default_token_generator.make_token(utilisateur)
+        lien = request.build_absolute_uri(reverse("comptes:reinitialiser", args=[uid, jeton]))
+        corps = render_to_string("comptes/email_reinitialisation.txt", {
+            "utilisateur": utilisateur, "lien": lien,
+            "duree": settings.PASSWORD_RESET_TIMEOUT // 60})
+        send_mail("DSPOS · Réinitialisation de votre mot de passe", corps, None,
+                  [utilisateur.email])
+
+
+class NouveauMotDePasseForm(forms.Form):
+    """Choix du nouveau mot de passe par l'utilisateur lui-même (un seul champ + bouton œil)."""
+    mot_de_passe = forms.CharField(label="Nouveau mot de passe", widget=forms.PasswordInput)
+
+    def __init__(self, user, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean_mot_de_passe(self):
+        mot_de_passe = self.cleaned_data["mot_de_passe"]
+        password_validation.validate_password(mot_de_passe, self.user)
+        return mot_de_passe
+
+    def save(self, commit=True):
+        self.user.set_password(self.cleaned_data["mot_de_passe"])
+        if commit:
+            self.user.save()
+        return self.user

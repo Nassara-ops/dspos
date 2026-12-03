@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titre %}Mot de passe oublié · DSPOS{% endblock %}
+
+{% block contenu %}
+<h1>Mot de passe oublié</h1>
+<p>Indiquez l'email et le type de votre compte. Nous vous envoyons un lien pour choisir vous-même un nouveau mot de passe.</p>
+
+<form method="post">
+  {% csrf_token %}
+  {% include "comptes/_champ.html" with champ=form.email %}
+  {% include "comptes/_champ.html" with champ=form.type_compte %}
+  <button type="submit">Recevoir le lien</button>
+</form>
+<p><a href="{% url 'comptes:connexion' %}">Retour à la connexion</a></p>
+{% endblock %}

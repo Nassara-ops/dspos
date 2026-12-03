@@ -1,15 +1,21 @@
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import PasswordResetConfirmView
 from django.shortcuts import redirect, render
+from django.urls import reverse_lazy
 from django.views.decorators.http import require_POST
 
-from .forms import ConnexionForm, InscriptionForm
+from .forms import (ConnexionForm, InscriptionForm, MotDePasseOublieForm,
+                    NouveauMotDePasseForm)
 
 
 def inscription(request):
     if request.user.is_authenticated:
         return redirect("comptes:mon_espace")
-    form = InscriptionForm(request.POST or None)
+    # Les boutons de l'accueil ouvrent le formulaire avec le type déjà choisi (?type=sponsor).
+    type_propose = request.GET.get("type")
+    initial = {"type_compte": type_propose} if type_propose in ("porteur", "sponsor") else {}
+    form = InscriptionForm(request.POST or None, initial=initial)
     if request.method == "POST" and form.is_valid():
         form.save()
         return redirect("comptes:inscription_envoyee")
@@ -40,3 +46,27 @@ def deconnexion(request):
 def mon_espace(request):
     # Page provisoire : remplacée par l'espace porteur (étape 6) et sponsor (étape 7).
     return render(request, "comptes/mon_espace.html")
+
+
+def mot_de_passe_oublie(request):
+    form = MotDePasseOublieForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        form.envoyer_lien(request)
+        # Même réponse que le compte existe ou non : on ne révèle rien.
+        return redirect("comptes:reinitialisation_envoyee")
+    return render(request, "comptes/mot_de_passe_oublie.html", {"form": form})
+
+
+def reinitialisation_envoyee(request):
+    return render(request, "comptes/reinitialisation_envoyee.html")
+
+
+class ReinitialiserMotDePasseView(PasswordResetConfirmView):
+    """Page ouverte depuis le lien reçu par email : l'utilisateur choisit son mot de passe."""
+    form_class = NouveauMotDePasseForm
+    template_name = "comptes/reinitialiser.html"
+    success_url = reverse_lazy("comptes:reinitialisation_terminee")
+
+
+def reinitialisation_terminee(request):
+    return render(request, "comptes/reinitialisation_terminee.html")

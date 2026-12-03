@@ -4,27 +4,60 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block titre %}DSPOS{% endblock %}</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="{% static 'css/dspos.css' %}">
 </head>
 <body>
-  <header>
-    <a href="{% url 'accueil' %}"><strong>DSPOS</strong></a>
-    <nav>
-      {% if user.is_authenticated %}
-        <a href="{% url 'comptes:mon_espace' %}">Mon espace</a>
-        <form method="post" action="{% url 'comptes:deconnexion' %}" style="display:inline">
-          {% csrf_token %}
-          <button type="submit">Se déconnecter</button>
-        </form>
-      {% else %}
-        <a href="{% url 'comptes:connexion' %}">Se connecter</a>
-        <a href="{% url 'comptes:inscription' %}">S'inscrire</a>
-      {% endif %}
-    </nav>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur entete-interne">
+      <a class="logo" href="{% url 'accueil' %}">DSPOS</a>
+
+      <button type="button" class="burger" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+        <svg class="icone ico-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        <svg class="icone ico-fermer" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+
+      <nav id="menu-principal" class="menu" aria-label="Navigation principale">
+        <ul class="liens">
+          <li><a href="{% url 'catalogue' %}"{% if request.resolver_match.url_name == 'catalogue' %} aria-current="page"{% endif %}>Catalogue</a></li>
+          <li><a href="{% url 'comment_ca_marche' %}"{% if request.resolver_match.url_name == 'comment_ca_marche' %} aria-current="page"{% endif %}>Comment ça marche</a></li>
+          <li><a href="{% url 'espace_sponsors' %}"{% if request.resolver_match.url_name == 'espace_sponsors' %} aria-current="page"{% endif %}>Espace sponsors</a></li>
+        </ul>
+        <div class="actions">
+          {% if user.is_authenticated %}
+            <a class="bouton bouton-secondaire" href="{% url 'comptes:mon_espace' %}">Mon espace</a>
+            <form method="post" action="{% url 'comptes:deconnexion' %}" class="formulaire-en-ligne">
+              {% csrf_token %}
+              <button type="submit" class="bouton-secondaire">Se déconnecter</button>
+            </form>
+          {% else %}
+            <a class="bouton bouton-secondaire" href="{% url 'comptes:connexion' %}">Se connecter</a>
+            <a class="bouton" href="{% url 'comptes:inscription' %}">S'inscrire</a>
+          {% endif %}
+        </div>
+      </nav>
+    </div>
   </header>
-  <hr>
-  <main>
-    {% block contenu %}{% endblock %}
+
+  <main id="contenu">
+    {% block contenu_complet %}<div class="conteneur section">{% block contenu %}{% endblock %}</div>{% endblock %}
   </main>
+
+  <footer class="pied">
+    <div class="conteneur pied-interne">
+      <p><strong>DSPOS</strong> · Plateforme de mise en relation entre porteurs de projets et sponsors en Tunisie</p>
+      <ul class="liens-pied">
+        <li><a href="{% url 'catalogue' %}">Catalogue</a></li>
+        <li><a href="{% url 'comment_ca_marche' %}">Comment ça marche</a></li>
+        <li><a href="{% url 'espace_sponsors' %}">Espace sponsors</a></li>
+      </ul>
+      <p class="petit">Projet universitaire · Sup'Com · année 2026/2027</p>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/menu.js' %}"></script>
   <script src="{% static 'js/mot_de_passe.js' %}"></script>
   {% block js %}{% endblock %}
 </body>

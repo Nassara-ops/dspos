@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titre %}Espace sponsors · DSPOS{% endblock %}
+
+{% block contenu %}
+<h1>Espace sponsors</h1>
+<p class="chapeau">Soutenez des projets tunisiens et obtenez de la visibilité en échange, selon des contreparties claires choisies par les porteurs.</p>
+
+<h2>Qui peut être sponsor</h2>
+<ul class="liste-etapes">
+  <li><strong>Entreprise ou institution</strong> : nom officiel et matricule fiscal, vérifiés par un administrateur.</li>
+  <li><strong>Particulier (mécène)</strong> : téléphone et activité, vérifiés par un administrateur.</li>
+</ul>
+
+<h2>Ce que vous trouvez</h2>
+<div class="grille-etapes">
+  <div class="carte"><h3>Des projets validés</h3><p>Chaque projet est relu par un administrateur avant publication.</p></div>
+  <div class="carte"><h3>Des contreparties par paliers</h3><p>Par exemple : Bronze, 500 DT, logo sur affiche. Argent, 1 500 DT, logo et stand. Or, 3 000 DT, logo, stand et intervention.</p></div>
+  <div class="carte"><h3>Un contact direct</h3><p>Vous manifestez votre intérêt, le porteur reçoit votre message et vos coordonnées.</p></div>
+</div>
+
+<div class="hero-actions">
+  <a class="bouton" href="{% url 'comptes:inscription' %}?type=sponsor">Créer un compte sponsor</a>
+  <a class="bouton bouton-secondaire" href="{% url 'catalogue' %}">Voir le catalogue</a>
+</div>
+{% endblock %}

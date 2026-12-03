@@ -6,10 +6,10 @@
 <h1>Créer un compte</h1>
 <p>Le type de compte est définitif. Pour être à la fois porteur et sponsor, créez deux comptes.</p>
 
-<form method="post">
+<form method="post" class="formulaire-large formulaire-inscription">
   {% csrf_token %}
 
-  <fieldset>
+  <fieldset class="bloc-commun">
     <legend>Informations communes</legend>
     {% include "comptes/_champ.html" with champ=form.type_compte %}
     {% include "comptes/_champ.html" with champ=form.nom_complet %}
@@ -49,8 +49,10 @@
     {% include "comptes/_champ.html" with champ=form.budget_max %}
   </fieldset>
 
-  <button type="submit">Créer mon compte</button>
-  <p>Après l'envoi, votre compte sera en attente de validation par un administrateur.</p>
+  <div class="actions-formulaire">
+    <button type="submit">Créer mon compte</button>
+    <p class="secondaire">Après l'envoi, votre compte sera en attente de validation par un administrateur.</p>
+  </div>
 </form>
 <p>Déjà inscrit ? <a href="{% url 'comptes:connexion' %}">Se connecter</a></p>
 {% endblock %}

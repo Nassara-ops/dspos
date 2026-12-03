@@ -1,6 +1,42 @@
 {% extends "base.html" %}
-{% block titre %}Accueil · DSPOS{% endblock %}
-{% block contenu %}
-<h1>Où les projets tunisiens trouvent leurs sponsors</h1>
-<p><em>Page provisoire : l'accueil définitif arrive à l'étape 5.</em></p>
+{% block titre %}DSPOS · Où les projets tunisiens trouvent leurs sponsors{% endblock %}
+
+{% block contenu_complet %}
+<section class="hero">
+  <div class="conteneur">
+    <h1>Où les projets tunisiens trouvent leurs sponsors</h1>
+    <p class="chapeau">DSPOS met en relation les porteurs de projets (clubs, associations, étudiants, startups, artistes, sportifs) et les sponsors. Chaque compte est validé par un administrateur.</p>
+    <div class="hero-actions">
+      <a class="bouton" href="{% url 'comptes:inscription' %}?type=porteur">Je porte un projet</a>
+      <a class="bouton bouton-secondaire" href="{% url 'comptes:inscription' %}?type=sponsor">Je suis sponsor</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur">
+    <h2>Comment ça marche</h2>
+    <div class="grille-etapes">
+      <div class="carte"><span class="numero" aria-hidden="true">1</span><h3>Créer un compte</h3><p>Choisir Porteur ou Sponsor. Validation par l'administrateur.</p></div>
+      <div class="carte"><span class="numero" aria-hidden="true">2</span><h3>Publier ou découvrir</h3><p>Le porteur publie, le sponsor consulte.</p></div>
+      <div class="carte"><span class="numero" aria-hidden="true">3</span><h3>Entrer en contact</h3><p>Le sponsor manifeste son intérêt.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur">
+    <div class="entete-section">
+      <h2>Aperçu des projets récents</h2>
+      <a href="{% url 'catalogue' %}">Voir tout le catalogue</a>
+    </div>
+    {% if projets_recents %}
+      <div class="grille-projets">
+        {% for projet in projets_recents %}{% include "projets/_carte_projet.html" %}{% endfor %}
+      </div>
+    {% else %}
+      <p class="vide">Aucun projet publié pour le moment. Vous portez un projet ? <a href="{% url 'comptes:inscription' %}?type=porteur">Soyez le premier à le publier.</a></p>
+    {% endif %}
+  </div>
+</section>
 {% endblock %}

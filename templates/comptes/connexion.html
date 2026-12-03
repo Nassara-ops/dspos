@@ -14,5 +14,6 @@
   {% include "comptes/_champ.html" with champ=form.mot_de_passe %}
   <button type="submit">Se connecter</button>
 </form>
+<p><a href="{% url 'comptes:mot_de_passe_oublie' %}">Mot de passe oublié ?</a></p>
 <p>Pas encore de compte ? <a href="{% url 'comptes:inscription' %}">S'inscrire</a></p>
 {% endblock %}

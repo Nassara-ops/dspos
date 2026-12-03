@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titre %}Catalogue · DSPOS{% endblock %}
+
+{% block contenu %}
+<h1>Découvrez les projets à sponsoriser</h1>
+<p class="chapeau">Projets portés par des clubs, associations, étudiants, créateurs et particuliers en Tunisie, validés avant publication.</p>
+
+{% if projets %}
+  <p class="secondaire">{{ projets|length }} projet{{ projets|length|pluralize }} publié{{ projets|length|pluralize }}</p>
+  <div class="grille-projets">
+    {% for projet in projets %}{% include "projets/_carte_projet.html" %}{% endfor %}
+  </div>
+{% else %}
+  <p class="vide">Aucun projet publié pour le moment.</p>
+{% endif %}
+{% endblock %}

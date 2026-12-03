@@ -86,6 +86,10 @@ class Utilisateur(AbstractBaseUser, PermissionsMixin):
     def is_active(self):
         """Seul un compte validé peut se connecter (RG11)."""
         return self.statut == StatutCompte.VALIDE
+    
+    def get_short_name(self):
+        """Affiché par l'interface d'administration à la place de l'identifiant technique."""
+        return self.email
 
     def save(self, *args, **kwargs):
         self.email = self.email.strip().lower()

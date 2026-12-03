@@ -1,0 +1,21 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<h1>Refuser avec motif</h1>
+<p>{{ objets|length }} élément(s) en attente seront refusés :</p>
+<ul>
+  {% for objet in objets %}<li>{{ objet }}</li>{% endfor %}
+</ul>
+
+<form method="post">
+  {% csrf_token %}
+  {% for cle in cles %}<input type="hidden" name="_selected_action" value="{{ cle }}">{% endfor %}
+  <input type="hidden" name="action" value="{{ action }}">
+  <input type="hidden" name="appliquer" value="1">
+
+  {{ form.as_p }}
+
+  <input type="submit" value="Confirmer le refus">
+  <a href="{{ retour }}" class="button cancel-link">Annuler</a>
+</form>
+{% endblock %}

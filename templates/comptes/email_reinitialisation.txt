@@ -1,0 +1,11 @@
+{% autoescape off %}Bonjour {{ utilisateur.nom_complet }},
+
+Vous avez demandé à réinitialiser le mot de passe de votre compte DSPOS ({{ utilisateur.get_type_compte_display|lower }}).
+
+Pour choisir un nouveau mot de passe, ouvrez ce lien (valable {{ duree }} minutes) :
+{{ lien }}
+
+Si vous n'êtes pas à l'origine de cette demande, ignorez ce message : votre mot de passe ne change pas.
+
+L'équipe DSPOS
+{% endautoescape %}
