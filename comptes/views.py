@@ -5,6 +5,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views.decorators.http import require_POST
 
+from .models import TypeCompte
 from .forms import (ConnexionForm, InscriptionForm, MotDePasseOublieForm,
                     NouveauMotDePasseForm)
 
@@ -44,7 +45,9 @@ def deconnexion(request):
 
 @login_required
 def mon_espace(request):
-    # Page provisoire : remplacée par l'espace porteur (étape 6) et sponsor (étape 7).
+    if request.user.type_compte == TypeCompte.PORTEUR:
+        return redirect("mes_projets")
+    # Page provisoire pour les sponsors : leur espace complet arrive aux étapes 7 et 8.
     return render(request, "comptes/mon_espace.html")
 
 

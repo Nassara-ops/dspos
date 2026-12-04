@@ -98,14 +98,22 @@ class InscriptionTests(TestCase):
 
 
 class ConnexionTests(TestCase):
+    def assertDeconnecte(self):
+        """Une page réservée renvoie vers la connexion : l'utilisateur n'est pas connecté."""
+        adresse = reverse("comptes:mon_espace")
+        self.assertRedirects(self.client.get(adresse),
+                             reverse("comptes:connexion") + "?next=" + adresse)
+
     def connecter(self, email="a@x.tn", type_compte="porteur", mot_de_passe=MOT_DE_PASSE):
         return self.client.post(reverse("comptes:connexion"), {
             "email": email, "type_compte": type_compte, "mot_de_passe": mot_de_passe})
 
     def test_compte_valide_se_connecte(self):  # F6.2
         creer_compte("a@x.tn", "porteur")
-        self.assertRedirects(self.connecter(), reverse("comptes:mon_espace"))
-        self.assertEqual(self.client.get(reverse("comptes:mon_espace")).status_code, 200)
+        self.assertRedirects(self.connecter(), reverse("comptes:mon_espace"),
+                             fetch_redirect_response=False)
+        # Un porteur connecté est dirigé vers « Mes projets ».
+        self.assertRedirects(self.client.get(reverse("comptes:mon_espace")), reverse("mes_projets"))
 
     def test_compte_en_attente_ne_se_connecte_pas_avec_message_explicite(self):  # F1.2
         creer_compte("a@x.tn", "porteur", statut=StatutCompte.EN_ATTENTE)
@@ -119,7 +127,7 @@ class ConnexionTests(TestCase):
         reponse = self.connecter(mot_de_passe="faux")
         self.assertContains(reponse, "incorrect")
         self.assertNotContains(reponse, "en attente")
-        self.assertEqual(self.client.get(reverse("comptes:mon_espace")).status_code, 302)
+        self.assertDeconnecte()
 
     def test_compte_refuse_voit_le_motif(self):  # F6.2
         creer_compte("a@x.tn", "porteur", statut=StatutCompte.REFUSE,
@@ -137,13 +145,13 @@ class ConnexionTests(TestCase):
         self.connecter()
         compte.statut = StatutCompte.SUSPENDU
         compte.save()
-        self.assertEqual(self.client.get(reverse("comptes:mon_espace")).status_code, 302)
+        self.assertDeconnecte()
 
     def test_deconnexion(self):
         creer_compte("a@x.tn", "porteur")
         self.connecter()
         self.client.post(reverse("comptes:deconnexion"))
-        self.assertEqual(self.client.get(reverse("comptes:mon_espace")).status_code, 302)
+        self.assertDeconnecte()
 
     def test_l_admin_se_connecte_avec_son_email_seul(self):  # RG17
         admin = Utilisateur.objects.create_superuser("admin@dspos.tn", MOT_DE_PASSE)

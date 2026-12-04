@@ -4,5 +4,5 @@
 {% block contenu %}
 <h1>Mon espace</h1>
 <p>Bonjour {{ user.nom_complet }} (compte {{ user.get_type_compte_display|lower }}).</p>
-<p><em>Page provisoire : l'espace porteur arrive à l'étape 6 et l'espace sponsor à l'étape 7.</em></p>
+<p><em>Page provisoire : le catalogue complet et vos manifestations d'intérêt arrivent aux étapes 7 et 8. En attendant, vous pouvez <a href="{% url 'catalogue' %}">parcourir le catalogue</a>.</em></p>
 {% endblock %}

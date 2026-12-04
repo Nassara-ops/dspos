@@ -70,7 +70,7 @@ class AdministrationTests(TestCase):
         self.client.logout()
         reponse = self.client.post(reverse("comptes:connexion"), {
             "email": "attente@x.tn", "type_compte": "porteur", "mot_de_passe": MOT_DE_PASSE})
-        self.assertRedirects(reponse, reverse("comptes:mon_espace"))
+        self.assertRedirects(reponse, reverse("comptes:mon_espace"), fetch_redirect_response=False)
 
     def test_refuser_demande_d_abord_un_motif(self):
         self.connecter_admin()

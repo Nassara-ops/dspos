@@ -42,7 +42,8 @@ class MotDePasseOublieTests(TestCase):
         self.assertEqual(page.status_code, 200)
         self.assertRedirects(envoi, reverse("comptes:reinitialisation_terminee"))
         self.assertContains(self.connecter(MOT_DE_PASSE), "incorrect")  # l'ancien ne marche plus
-        self.assertRedirects(self.connecter(NOUVEAU), reverse("comptes:mon_espace"))
+        self.assertRedirects(self.connecter(NOUVEAU), reverse("comptes:mon_espace"),
+                             fetch_redirect_response=False)
 
     def test_compte_inexistant_meme_reponse_et_aucun_email(self):
         self.assertRedirects(self.demander("inconnu@x.tn"),
@@ -59,7 +60,7 @@ class MotDePasseOublieTests(TestCase):
                              reverse("comptes:mon_espace"))
         self.client.logout()
         self.assertRedirects(self.connecter(MOT_DE_PASSE, type_compte="porteur"),
-                             reverse("comptes:mon_espace"))
+                             reverse("comptes:mon_espace"), fetch_redirect_response=False)
 
     def test_le_lien_ne_sert_qu_une_fois(self):
         creer_compte("a@x.tn", "porteur")

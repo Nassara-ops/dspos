@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titre %}{% if nouveau %}Nouveau projet{% else %}Modifier le projet{% endif %} · DSPOS{% endblock %}
+
+{% block contenu %}
+<h1>{% if nouveau %}Nouveau projet{% else %}Modifier le projet{% endif %}</h1>
+
+{% if not nouveau %}
+  <p>Statut actuel : {% include "projets/_badge_statut.html" %}</p>
+  {% if projet.statut == 'refuse' %}
+    <p class="motif">Motif du refus : {{ projet.motif_refus }}</p>
+    <p>Corrigez votre projet puis soumettez-le à nouveau.</p>
+  {% endif %}
+{% endif %}
+
+<form method="post" enctype="multipart/form-data" class="formulaire-large formulaire-projet">
+  {% csrf_token %}
+
+  {% if form.non_field_errors %}
+    {% for erreur in form.non_field_errors %}<p class="erreur" role="alert">⚠ {{ erreur }}</p>{% endfor %}
+  {% endif %}
+
+  <fieldset>
+    <legend>Informations du projet</legend>
+    {% include "comptes/_champ.html" with champ=form.titre %}
+    {% include "comptes/_champ.html" with champ=form.description %}
+    {% include "comptes/_champ.html" with champ=form.domaines %}
+    {% include "comptes/_champ.html" with champ=form.budget_demande %}
+    {% include "comptes/_champ.html" with champ=form.ville %}
+    {% include "comptes/_champ.html" with champ=form.date_evenement %}
+
+    {% if form.images_a_retirer %}
+      <div class="champ">
+        <p><strong>Images actuelles</strong></p>
+        <ul class="miniatures">
+          {% for case in form.images_a_retirer %}
+            <li class="miniature">
+              <img src="{{ case.data.value.instance.image.url }}" alt="Image {{ forloop.counter }} du projet" loading="lazy">
+              <label>{{ case.tag }} Retirer</label>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    {% include "comptes/_champ.html" with champ=form.images %}
+  </fieldset>
+
+  <fieldset>
+    <legend>Contreparties par paliers (au moins 1)</legend>
+    <p class="secondaire">Ce que vous offrez au sponsor en échange de son soutien, par exemple : logo sur l'affiche, stand, intervention.</p>
+    {{ paliers.management_form }}
+    {% for erreur in paliers.non_form_errors %}<p class="erreur" role="alert">⚠ {{ erreur }}</p>{% endfor %}
+    <div id="liste-paliers">
+      {% for palier in paliers %}{% include "projets/_palier.html" with form=palier %}{% endfor %}
+    </div>
+    <template id="modele-palier">{% include "projets/_palier.html" with form=paliers.empty_form %}</template>
+    <button type="button" id="ajouter-palier" class="bouton-secondaire" hidden>+ Ajouter un palier</button>
+  </fieldset>
+
+  <div class="note-statut">
+    {% if nouveau or projet.statut == 'brouillon' %}
+      Un brouillon n'est visible que par vous. Une fois soumis, le projet est examiné par un administrateur, puis publié ou refusé (le motif vous est alors affiché).
+    {% elif projet.statut == 'publie' %}
+      Une modification importante (titre, description ou budget) renvoie le projet en validation : il n'apparaît plus dans le catalogue jusqu'à sa nouvelle validation.
+    {% elif projet.statut == 'en_attente' %}
+      Votre projet est en cours d'examen par un administrateur.
+    {% else %}
+      Après correction, le projet repart en validation.
+    {% endif %}
+  </div>
+
+  <div class="actions-formulaire">
+    {% if nouveau or projet.statut == 'brouillon' %}
+      {# Le brouillon est le premier bouton : la touche Entrée n'envoie donc jamais le projet par erreur. #}
+      <button type="submit" name="action" value="brouillon" class="bouton-secondaire ordre-2">Enregistrer le brouillon</button>
+      <button type="submit" name="action" value="soumettre">Soumettre à validation</button>
+    {% elif projet.statut == 'refuse' %}
+      <button type="submit" name="action" value="soumettre">Corriger et soumettre à nouveau</button>
+    {% else %}
+      <button type="submit" name="action" value="enregistrer">Enregistrer les modifications</button>
+    {% endif %}
+    <a href="{% url 'mes_projets' %}">Annuler</a>
+  </div>
+</form>
+{% endblock %}
+
+{% block js %}<script src="{% static 'js/paliers.js' %}"></script>{% endblock %}

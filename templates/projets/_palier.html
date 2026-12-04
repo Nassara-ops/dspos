@@ -1,0 +1,9 @@
+<div class="carte palier" data-palier>
+  {{ form.id }}{{ form.projet }}
+  {% include "comptes/_champ.html" with champ=form.titre %}
+  {% include "comptes/_champ.html" with champ=form.description %}
+  {% include "comptes/_champ.html" with champ=form.montant %}
+  {% if form.DELETE %}
+    <label class="retirer">{{ form.DELETE }} Retirer ce palier</label>
+  {% endif %}
+</div>

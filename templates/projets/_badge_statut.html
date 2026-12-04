@@ -1,0 +1,4 @@
+{% if projet.statut == 'publie' %}<span class="badge badge-valide">Publié</span>
+{% elif projet.statut == 'en_attente' %}<span class="badge badge-attente">En attente de validation</span>
+{% elif projet.statut == 'refuse' %}<span class="badge badge-refuse">Refusé</span>
+{% else %}<span class="badge badge-brouillon">Brouillon</span>{% endif %}

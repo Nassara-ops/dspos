@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block titre %}Mes projets · DSPOS{% endblock %}
+
+{% block contenu %}
+<div class="entete-section">
+  <h1>Mes projets</h1>
+  <a class="bouton" href="{% url 'creer_projet' %}">Créer un projet</a>
+</div>
+
+{% if projets %}
+  <div class="liste-projets">
+    {% for projet in projets %}
+      <article class="carte projet-ligne">
+        <div>
+          <h2 class="titre-carte">{{ projet.titre }}</h2>
+          <p>{% include "projets/_badge_statut.html" %}</p>
+          <p class="meta">
+            Budget demandé : {{ projet.budget_demande }} DT · {{ projet.ville }}{% if projet.date_evenement %} · {{ projet.date_evenement|date:"d/m/Y" }}{% endif %}
+          </p>
+          {% with paliers=projet.contreparties.all|length images=projet.images.all|length %}
+            <p class="meta">{{ paliers }} palier{{ paliers|pluralize }} · {{ images }} image{{ images|pluralize }}</p>
+          {% endwith %}
+          {% if projet.statut == 'refuse' %}
+            <p class="motif">Motif du refus : {{ projet.motif_refus }}</p>
+          {% endif %}
+        </div>
+        <div class="actions-ligne">
+          <a class="bouton bouton-secondaire" href="{% url 'modifier_projet' projet.pk %}">
+            {% if projet.statut == 'refuse' %}Corriger{% else %}Modifier{% endif %}
+          </a>
+          <a class="bouton bouton-secondaire" href="{% url 'supprimer_projet' projet.pk %}">Supprimer</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="vide">Vous n'avez pas encore de projet. <a href="{% url 'creer_projet' %}">Créez le premier.</a></p>
+{% endif %}
+{% endblock %}

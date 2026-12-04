@@ -22,6 +22,9 @@
       <nav id="menu-principal" class="menu" aria-label="Navigation principale">
         <ul class="liens">
           <li><a href="{% url 'catalogue' %}"{% if request.resolver_match.url_name == 'catalogue' %} aria-current="page"{% endif %}>Catalogue</a></li>
+          {% if user.is_authenticated and user.type_compte == 'porteur' %}
+            <li><a href="{% url 'mes_projets' %}"{% if request.resolver_match.url_name == 'mes_projets' %} aria-current="page"{% endif %}>Mes projets</a></li>
+          {% endif %}
           <li><a href="{% url 'comment_ca_marche' %}"{% if request.resolver_match.url_name == 'comment_ca_marche' %} aria-current="page"{% endif %}>Comment ça marche</a></li>
           <li><a href="{% url 'espace_sponsors' %}"{% if request.resolver_match.url_name == 'espace_sponsors' %} aria-current="page"{% endif %}>Espace sponsors</a></li>
         </ul>
@@ -42,6 +45,11 @@
   </header>
 
   <main id="contenu">
+    {% if messages %}
+      <div class="conteneur messages">
+        {% for message in messages %}<p class="message message-{{ message.tags }}" role="status">{{ message }}</p>{% endfor %}
+      </div>
+    {% endif %}
     {% block contenu_complet %}<div class="conteneur section">{% block contenu %}{% endblock %}</div>{% endblock %}
   </main>
 
