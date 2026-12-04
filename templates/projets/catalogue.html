@@ -5,12 +5,45 @@
 <h1>Découvrez les projets à sponsoriser</h1>
 <p class="chapeau">Projets portés par des clubs, associations, étudiants, créateurs et particuliers en Tunisie, validés avant publication.</p>
 
-{% if projets %}
-  <p class="secondaire">{{ projets|length }} projet{{ projets|length|pluralize }} publié{{ projets|length|pluralize }}</p>
-  <div class="grille-projets">
-    {% for projet in projets %}{% include "projets/_carte_projet.html" %}{% endfor %}
+<form method="get" action="{% url 'catalogue' %}" class="catalogue">
+  <div class="champ-recherche">
+    <div class="champ">
+      {{ filtres.q.label_tag }}
+      <input type="search" name="q" id="{{ filtres.q.id_for_label }}" value="{{ filtres.q.value|default:'' }}" maxlength="100" placeholder="Ex. robotique, club, Sfax">
+    </div>
+    <button type="submit">Rechercher</button>
   </div>
-{% else %}
-  <p class="vide">Aucun projet publié pour le moment.</p>
-{% endif %}
+
+  <div class="catalogue-colonnes">
+    <details class="filtres" id="filtres" open{% if nombre_filtres %} data-actif="1"{% endif %}>
+      <summary>Filtres{% if nombre_filtres %} ({{ nombre_filtres }}){% endif %}</summary>
+      <div class="filtres-contenu">
+        {% include "comptes/_champ.html" with champ=filtres.domaines %}
+        {% include "comptes/_champ.html" with champ=filtres.budget %}
+        {% include "comptes/_champ.html" with champ=filtres.region %}
+        {% include "comptes/_champ.html" with champ=filtres.types_porteur %}
+        {% include "comptes/_champ.html" with champ=filtres.tri %}
+        <div class="actions-ligne">
+          <button type="submit">Appliquer</button>
+          <a class="bouton bouton-secondaire" href="{% url 'catalogue' %}">Réinitialiser</a>
+        </div>
+      </div>
+    </details>
+
+    <section class="resultats" aria-live="polite">
+      {% if projets %}
+        <p class="secondaire">{{ projets|length }} projet{{ projets|length|pluralize }} trouvé{{ projets|length|pluralize }}</p>
+        <div class="grille-projets">
+          {% for projet in projets %}{% include "projets/_carte_projet.html" %}{% endfor %}
+        </div>
+      {% elif nombre_filtres %}
+        <p class="vide">Aucun projet ne correspond à votre recherche. Essayez d'élargir vos filtres ou <a href="{% url 'catalogue' %}">réinitialisez la recherche</a>.</p>
+      {% else %}
+        <p class="vide">Aucun projet publié pour le moment.</p>
+      {% endif %}
+    </section>
+  </div>
+</form>
 {% endblock %}
+
+{% block js %}{% load static %}<script src="{% static 'js/filtres.js' %}"></script>{% endblock %}

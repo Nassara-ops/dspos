@@ -3,6 +3,9 @@ from django.core.exceptions import ValidationError
 from django.forms import inlineformset_factory
 from django.utils import timezone
 
+from comptes.models import Domaine, ProfilPorteur
+
+from .budget import TRANCHES
 from .models import GOUVERNORATS, Contrepartie, ImageProjet, Projet
 
 TAILLE_MAX_IMAGE = 5 * 1024 * 1024  # 5 Mo par image ; le nombre d'images n'est pas limité
@@ -95,3 +98,24 @@ def fabrique_paliers(*, complet):
 
 
 MESSAGES_PALIERS = {"too_few_forms": "Ajoutez au moins un palier de contreparties."}
+
+
+class FiltresCatalogueForm(forms.Form):
+    """Recherche et filtres du catalogue (F3.2, F3.3), lus dans l'adresse (méthode GET)."""
+    q = forms.CharField(label="Rechercher un projet, un club, une ville", max_length=100,
+                        required=False)
+    domaines = forms.ModelMultipleChoiceField(
+        label="Domaine", queryset=Domaine.objects.all(), required=False,
+        widget=forms.CheckboxSelectMultiple)
+    budget = forms.ChoiceField(
+        label="Budget (tranche)", required=False,
+        choices=[("", "Toutes les tranches")] + [(code, libelle) for code, libelle, _, _ in TRANCHES])
+    region = forms.ChoiceField(
+        label="Région", required=False,
+        choices=[("", "Toutes les régions")] + GOUVERNORATS)
+    types_porteur = forms.MultipleChoiceField(
+        label="Type de porteur", required=False, choices=ProfilPorteur.TypePorteur.choices,
+        widget=forms.CheckboxSelectMultiple)
+    tri = forms.ChoiceField(
+        label="Trier par", required=False,
+        choices=[("recents", "Plus récents"), ("anciens", "Plus anciens"), ("titre", "Titre (A → Z)")])

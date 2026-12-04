@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load projets_extras %}
+{% block titre %}{{ projet.titre }} · DSPOS{% endblock %}
+
+{% block contenu %}
+<p><a href="{% url 'catalogue' %}">← Retour au catalogue</a></p>
+
+<div class="fiche">
+  <div class="fiche-principal">
+    {% with images=projet.images.all %}
+      {% if images %}
+        <div class="galerie">
+          {% for image in images %}
+            <img src="{{ image.image.url }}" alt="Image {{ forloop.counter }} du projet {{ projet.titre }}" {% if not forloop.first %}loading="lazy"{% endif %}>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <h1>{{ projet.titre }}</h1>
+    <p class="etiquettes">
+      {% for domaine in projet.domaines.all %}<span class="etiquette">{{ domaine.nom }}</span>{% endfor %}
+      <span class="etiquette">{{ projet.ville }}</span>
+      {% if projet.date_evenement %}<span class="etiquette">Événement : {{ projet.date_evenement|date:"d/m/Y" }}</span>{% endif %}
+    </p>
+    <p><strong>Budget demandé : {{ projet.budget_demande }} DT</strong></p>
+
+    <h2>Description complète</h2>
+    <p class="texte-projet">{{ projet.description|linebreaksbr }}</p>
+
+    <h2>Contreparties par paliers</h2>
+    <div class="grille-paliers">
+      {% for palier in projet.contreparties.all %}
+        <div class="carte">
+          <h3>{{ palier.titre }}</h3>
+          <p class="montant-palier">{{ palier.montant }} DT</p>
+          <p>{{ palier.description }}</p>
+        </div>
+      {% empty %}
+        <p class="vide">Aucune contrepartie renseignée.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <aside class="fiche-lateral">
+    <div class="carte">
+      <h2 class="titre-carte">Porteur du projet</h2>
+      {% with profil=projet.porteur.profil_porteur %}
+        <p>
+          <strong>{{ profil.nom_organisation|default:projet.porteur.nom_complet }}</strong><br>
+          <span class="meta">{{ profil.get_type_porteur_display }} · {{ profil.ville }}</span>
+        </p>
+      {% endwith %}
+      <span class="badge badge-valide">✔ Compte validé</span>
+    </div>
+  </aside>
+</div>
+{% endblock %}

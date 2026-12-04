@@ -3,11 +3,11 @@ from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
 
-from comptes.decorateurs import porteur_requis
+from comptes.decorateurs import porteur_requis, sponsor_requis
 
-from .forms import MESSAGES_PALIERS, ProjetForm, fabrique_paliers
+from .forms import MESSAGES_PALIERS, FiltresCatalogueForm, ProjetForm, fabrique_paliers
 from .models import ImageProjet, Projet, StatutProjet
-from .selecteurs import projets_publics
+from .selecteurs import projets_publics, rechercher_projets
 
 
 # ---------- Pages publiques ----------
@@ -16,8 +16,24 @@ def accueil(request):
 
 
 def catalogue(request):
-    # Version de base : liste des projets publiés. Recherche, filtres et fiche détaillée : étape 7.
-    return render(request, "projets/catalogue.html", {"projets": projets_publics()})
+    filtres = FiltresCatalogueForm(request.GET)
+    filtres.is_valid()  # une valeur invalide dans l'adresse est simplement ignorée
+    choix = filtres.cleaned_data
+    projets = rechercher_projets(
+        termes=choix.get("q", ""), domaines=choix.get("domaines") or (),
+        tranche=choix.get("budget", ""), region=choix.get("region", ""),
+        types_porteur=choix.get("types_porteur") or (), tri=choix.get("tri") or "recents")
+    nombre_filtres = sum(1 for cle in ("q", "domaines", "budget", "region", "types_porteur")
+                         if choix.get(cle))
+    return render(request, "projets/catalogue.html", {
+        "projets": projets, "filtres": filtres, "nombre_filtres": nombre_filtres})
+
+
+@sponsor_requis
+def fiche_projet(request, pk):
+    """Fiche détaillée avec les contreparties : réservée aux sponsors validés (RG5, RG14)."""
+    projet = get_object_or_404(projets_publics().prefetch_related("images"), pk=pk)
+    return render(request, "projets/fiche_projet.html", {"projet": projet})
 
 
 # ---------- Espace porteur (RG2 : un porteur ne voit et ne modifie que ses propres projets) ----------

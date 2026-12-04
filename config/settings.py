@@ -137,3 +137,7 @@ ADMIN_URL = "gestion-dspos-x7k2/"  # adresse dédiée, jamais liée depuis le si
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = "DSPOS <no-reply@dspos.tn>"
 PASSWORD_RESET_TIMEOUT = 3600  # le lien de réinitialisation expire après 1 heure
+# Tests plus rapides : un hachage de mot de passe léger, uniquement quand on lance « manage.py test ».
+import sys
+if "test" in sys.argv:
+    PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
