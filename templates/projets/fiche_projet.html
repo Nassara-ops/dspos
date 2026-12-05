@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% load projets_extras %}
+{% load icones %}
 {% block titre %}{{ projet.titre }} · DSPOS{% endblock %}
 
 {% block contenu %}
-<p><a href="{% url 'catalogue' %}">← Retour au catalogue</a></p>
+<a class="retour" href="{% url 'catalogue' %}">{% icone "arrow-left" 18 %} Retour au catalogue</a>
 
 <div class="fiche">
   <div class="fiche-principal">
@@ -23,7 +23,7 @@
       <span class="etiquette">{{ projet.ville }}</span>
       {% if projet.date_evenement %}<span class="etiquette">Événement : {{ projet.date_evenement|date:"d/m/Y" }}</span>{% endif %}
     </p>
-    <p><strong>Budget demandé : {{ projet.budget_demande }} DT</strong></p>
+    <p class="budget-fiche">{% icone "wallet" 18 %} Budget demandé : {{ projet.budget_demande }} DT</p>
 
     <h2>Description complète</h2>
     <p class="texte-projet">{{ projet.description|linebreaksbr }}</p>
@@ -31,7 +31,7 @@
     <h2>Contreparties par paliers</h2>
     <div class="grille-paliers">
       {% for palier in projet.contreparties.all %}
-        <div class="carte">
+        <div class="carte palier-carte">
           <h3>{{ palier.titre }}</h3>
           <p class="montant-palier">{{ palier.montant }} DT</p>
           <p>{{ palier.description }}</p>
@@ -46,10 +46,8 @@
     <div class="carte">
       <h2 class="titre-carte">Porteur du projet</h2>
       {% with profil=projet.porteur.profil_porteur %}
-        <p>
-          <strong>{{ profil.nom_organisation|default:projet.porteur.nom_complet }}</strong><br>
-          <span class="meta">{{ profil.get_type_porteur_display }} · {{ profil.ville }}</span>
-        </p>
+        <p class="porteur-nom">{{ profil.nom_organisation|default:projet.porteur.nom_complet }}</p>
+        <p class="meta">{{ profil.get_type_porteur_display }} · {{ profil.ville }}</p>
       {% endwith %}
       <span class="badge badge-valide">✔ Compte validé</span>
     </div>

@@ -2,18 +2,24 @@
 {% block titre %}Connexion · DSPOS{% endblock %}
 
 {% block contenu %}
-<h1>Se connecter</h1>
+<div class="carte carte-auth">
+  <h1>Se connecter</h1>
+  <p>Accédez à votre espace porteur ou sponsor.</p>
 
-<form method="post">
-  {% csrf_token %}
-  {% for erreur in form.non_field_errors %}
-    <p class="erreur" role="alert">⚠ {{ erreur }}</p>
-  {% endfor %}
-  {% include "comptes/_champ.html" with champ=form.email %}
-  {% include "comptes/_champ.html" with champ=form.type_compte %}
-  {% include "comptes/_champ.html" with champ=form.mot_de_passe %}
-  <button type="submit">Se connecter</button>
-</form>
-<p><a href="{% url 'comptes:mot_de_passe_oublie' %}">Mot de passe oublié ?</a></p>
-<p>Pas encore de compte ? <a href="{% url 'comptes:inscription' %}">S'inscrire</a></p>
+  <form method="post">
+    {% csrf_token %}
+    {% for erreur in form.non_field_errors %}
+      <p class="erreur" role="alert">⚠ {{ erreur }}</p>
+    {% endfor %}
+    {% include "comptes/_champ.html" with champ=form.email %}
+    {% include "comptes/_champ.html" with champ=form.type_compte %}
+    {% include "comptes/_champ.html" with champ=form.mot_de_passe %}
+    <button type="submit">Se connecter</button>
+  </form>
+
+  <div class="liens-secondaires">
+    <p><a href="{% url 'comptes:mot_de_passe_oublie' %}">Mot de passe oublié ?</a></p>
+    <p>Pas encore de compte ? <a href="{% url 'comptes:inscription' %}">S'inscrire</a></p>
+  </div>
+</div>
 {% endblock %}

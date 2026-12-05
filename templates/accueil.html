@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load icones %}
 {% block titre %}DSPOS · Où les projets tunisiens trouvent leurs sponsors{% endblock %}
 
 {% block contenu_complet %}
@@ -7,19 +8,53 @@
     <h1>Où les projets tunisiens trouvent leurs sponsors</h1>
     <p class="chapeau">DSPOS met en relation les porteurs de projets (clubs, associations, étudiants, startups, artistes, sportifs) et les sponsors. Chaque compte est validé par un administrateur.</p>
     <div class="hero-actions">
-      <a class="bouton" href="{% url 'comptes:inscription' %}?type=porteur">Je porte un projet</a>
-      <a class="bouton bouton-secondaire" href="{% url 'comptes:inscription' %}?type=sponsor">Je suis sponsor</a>
+      {% if user.is_authenticated %}
+        {% if user.type_compte == 'porteur' %}
+          <a class="bouton bouton-clair bouton-grand" href="{% url 'creer_projet' %}">Créer un projet</a>
+          <a class="bouton bouton-contour-clair bouton-grand" href="{% url 'mes_projets' %}">Mes projets</a>
+        {% else %}
+          <a class="bouton bouton-clair bouton-grand" href="{% url 'catalogue' %}">Parcourir le catalogue</a>
+        {% endif %}
+      {% else %}
+        <a class="bouton bouton-clair bouton-grand" href="{% url 'comptes:inscription' %}?type=porteur">Je porte un projet</a>
+        <a class="bouton bouton-contour-clair bouton-grand" href="{% url 'comptes:inscription' %}?type=sponsor">Je suis sponsor</a>
+      {% endif %}
     </div>
+    {% if statistiques.projets %}
+      <ul class="stats">
+        <li><strong>{{ statistiques.projets }}</strong><span>projet{{ statistiques.projets|pluralize }} publié{{ statistiques.projets|pluralize }}</span></li>
+        <li><strong>{{ statistiques.porteurs }}</strong><span>porteur{{ statistiques.porteurs|pluralize }} de projet</span></li>
+        <li><strong>{{ statistiques.sponsors }}</strong><span>sponsor{{ statistiques.sponsors|pluralize }}</span></li>
+      </ul>
+    {% endif %}
   </div>
 </section>
 
 <section class="section">
   <div class="conteneur">
-    <h2>Comment ça marche</h2>
+    <div class="titre-section">
+      <h2>Comment ça marche</h2>
+      <p>Trois étapes pour passer d'une idée à un partenariat.</p>
+    </div>
     <div class="grille-etapes">
-      <div class="carte"><span class="numero" aria-hidden="true">1</span><h3>Créer un compte</h3><p>Choisir Porteur ou Sponsor. Validation par l'administrateur.</p></div>
-      <div class="carte"><span class="numero" aria-hidden="true">2</span><h3>Publier ou découvrir</h3><p>Le porteur publie, le sponsor consulte.</p></div>
-      <div class="carte"><span class="numero" aria-hidden="true">3</span><h3>Entrer en contact</h3><p>Le sponsor manifeste son intérêt.</p></div>
+      <div class="carte etape">
+        <span class="etape-numero" aria-hidden="true">1</span>
+        <span class="etape-icone">{% icone "user-plus" 24 %}</span>
+        <h3>Créer un compte</h3>
+        <p>Choisir Porteur ou Sponsor. Validation par l'administrateur.</p>
+      </div>
+      <div class="carte etape">
+        <span class="etape-numero" aria-hidden="true">2</span>
+        <span class="etape-icone">{% icone "search" 24 %}</span>
+        <h3>Publier ou découvrir</h3>
+        <p>Le porteur publie, le sponsor consulte.</p>
+      </div>
+      <div class="carte etape">
+        <span class="etape-numero" aria-hidden="true">3</span>
+        <span class="etape-icone">{% icone "mail" 24 %}</span>
+        <h3>Entrer en contact</h3>
+        <p>Le sponsor manifeste son intérêt.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -28,10 +63,10 @@
   <div class="conteneur">
     <div class="entete-section">
       <h2>Aperçu des projets récents</h2>
-      <a href="{% url 'catalogue' %}">Voir tout le catalogue</a>
+      <a class="lien-fleche" href="{% url 'catalogue' %}">Voir tout le catalogue {% icone "arrow-right" 16 %}</a>
     </div>
     {% if projets_recents %}
-      <div class="grille-projets">
+      <div class="grille-projets grille-projets-3">
         {% for projet in projets_recents %}{% include "projets/_carte_projet.html" %}{% endfor %}
       </div>
     {% else %}
@@ -39,4 +74,19 @@
     {% endif %}
   </div>
 </section>
+
+{% if not user.is_authenticated %}
+<section class="section">
+  <div class="conteneur">
+    <div class="bandeau-cta">
+      <h2>Prêt à passer à l'action ?</h2>
+      <p>Présentez votre projet à des sponsors, ou soutenez des initiatives tunisiennes en échange de contreparties claires.</p>
+      <div class="hero-actions">
+        <a class="bouton bouton-clair bouton-grand" href="{% url 'comptes:inscription' %}?type=porteur">Je porte un projet</a>
+        <a class="bouton bouton-contour-clair bouton-grand" href="{% url 'comptes:inscription' %}?type=sponsor">Je suis sponsor</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
 {% endblock %}

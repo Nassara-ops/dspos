@@ -2,11 +2,13 @@
 {% block titre %}Catalogue · DSPOS{% endblock %}
 
 {% block contenu %}
-<h1>Découvrez les projets à sponsoriser</h1>
-<p class="chapeau">Projets portés par des clubs, associations, étudiants, créateurs et particuliers en Tunisie, validés avant publication.</p>
+<div class="entete-page">
+  <h1>Découvrez les projets à sponsoriser</h1>
+  <p class="chapeau">Projets portés par des clubs, associations, étudiants, créateurs et particuliers en Tunisie, validés avant publication.</p>
+</div>
 
 <form method="get" action="{% url 'catalogue' %}" class="catalogue">
-  <div class="champ-recherche">
+  <div class="recherche">
     <div class="champ">
       {{ filtres.q.label_tag }}
       <input type="search" name="q" id="{{ filtres.q.id_for_label }}" value="{{ filtres.q.value|default:'' }}" maxlength="100" placeholder="Ex. robotique, club, Sfax">
@@ -31,9 +33,10 @@
     </details>
 
     <section class="resultats" aria-live="polite">
+      <h2 class="sr-only">Résultats</h2>
       {% if projets %}
         <p class="secondaire">{{ projets|length }} projet{{ projets|length|pluralize }} trouvé{{ projets|length|pluralize }}</p>
-        <div class="grille-projets">
+        <div class="grille-projets grille-projets-3">
           {% for projet in projets %}{% include "projets/_carte_projet.html" %}{% endfor %}
         </div>
       {% elif nombre_filtres %}

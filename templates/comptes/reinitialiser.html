@@ -2,6 +2,7 @@
 {% block titre %}Nouveau mot de passe · DSPOS{% endblock %}
 
 {% block contenu %}
+<div class="carte carte-auth">
 {% if validlink %}
   <h1>Choisissez votre nouveau mot de passe</h1>
   <form method="post">
@@ -12,6 +13,9 @@
 {% else %}
   <h1>Lien invalide ou expiré</h1>
   <p>Ce lien n'est plus valable : il a expiré ou il a déjà été utilisé.</p>
-  <p><a href="{% url 'comptes:mot_de_passe_oublie' %}">Demander un nouveau lien</a></p>
+  <div class="liens-secondaires">
+    <p><a href="{% url 'comptes:mot_de_passe_oublie' %}">Demander un nouveau lien</a></p>
+  </div>
 {% endif %}
+</div>
 {% endblock %}

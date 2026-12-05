@@ -2,8 +2,12 @@
 {% block titre %}Email envoyé · DSPOS{% endblock %}
 
 {% block contenu %}
-<h1>Vérifiez votre boîte email</h1>
-<p>Si un compte correspond à ces informations, un email contenant un lien vient d'être envoyé.
-   Le lien est valable une heure.</p>
-<p><a href="{% url 'comptes:connexion' %}">Retour à la connexion</a></p>
+<div class="carte carte-auth">
+  <h1>Vérifiez votre boîte email</h1>
+  <p>Si un compte correspond à ces informations, un email contenant un lien vient d'être envoyé.
+     Le lien est valable une heure.</p>
+  <div class="liens-secondaires">
+    <p><a href="{% url 'comptes:connexion' %}">Retour à la connexion</a></p>
+  </div>
+</div>
 {% endblock %}

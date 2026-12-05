@@ -1,34 +1,51 @@
 {% extends "base.html" %}
+{% load icones %}
 {% block titre %}Comment ça marche · DSPOS{% endblock %}
 
 {% block contenu %}
-<h1>Comment ça marche</h1>
-<p class="chapeau">DSPOS met en relation des porteurs de projets tunisiens et des sponsors. Chaque compte et chaque projet est validé par un administrateur avant d'être visible.</p>
+<div class="titre-section">
+  <h1>Comment ça marche</h1>
+  <p class="chapeau">DSPOS met en relation des porteurs de projets tunisiens et des sponsors. Chaque compte et chaque projet est validé par un administrateur avant d'être visible.</p>
+</div>
 
-<h2>Vous portez un projet</h2>
-<ol class="liste-etapes">
-  <li>Créez un compte « Porteur » : club, association, étudiant, startup, artiste, sportif ou particulier. Un administrateur le valide.</li>
-  <li>Publiez votre projet : description, budget demandé et contreparties par paliers (par exemple logo sur une affiche, stand, intervention).</li>
-  <li>Un administrateur valide le projet, qui apparaît alors dans le catalogue.</li>
-  <li>Les sponsors intéressés vous le font savoir : vous recevez leur message et leurs coordonnées.</li>
-</ol>
+<div class="grille-deux">
+  <div class="carte carte-info">
+    <h2>{% icone "sparkles" 22 %} Vous portez un projet</h2>
+    <ol class="liste-etapes">
+      <li>Créez un compte « Porteur » : club, association, étudiant, startup, artiste, sportif ou particulier. Un administrateur le valide.</li>
+      <li>Publiez votre projet : description, budget demandé et contreparties par paliers (par exemple logo sur une affiche, stand, intervention).</li>
+      <li>Un administrateur valide le projet, qui apparaît alors dans le catalogue.</li>
+      <li>Les sponsors intéressés vous le font savoir : vous recevez leur message et leurs coordonnées.</li>
+    </ol>
+  </div>
+  <div class="carte carte-info">
+    <h2>{% icone "users" 22 %} Vous êtes sponsor</h2>
+    <ol class="liste-etapes">
+      <li>Créez un compte « Sponsor » : entreprise, institution ou particulier. La vérification est renforcée.</li>
+      <li>Parcourez le catalogue avec la recherche et les filtres (domaine, budget, région, type de porteur).</li>
+      <li>Ouvrez la fiche détaillée d'un projet, réservée aux sponsors validés.</li>
+      <li>Manifestez votre intérêt en choisissant un palier de contreparties et en laissant un message, une seule fois par projet.</li>
+    </ol>
+  </div>
+</div>
 
-<h2>Vous êtes sponsor</h2>
-<ol class="liste-etapes">
-  <li>Créez un compte « Sponsor » : entreprise, institution ou particulier. La vérification est renforcée.</li>
-  <li>Parcourez le catalogue avec la recherche et les filtres (domaine, budget, région, type de porteur).</li>
-  <li>Ouvrez la fiche détaillée d'un projet, réservée aux sponsors validés.</li>
-  <li>Manifestez votre intérêt en choisissant un palier de contreparties et en laissant un message, une seule fois par projet.</li>
-</ol>
+<div class="grille-deux">
+  <div class="carte carte-info">
+    <h2>{% icone "shield-check" 22 %} Vos idées sont protégées</h2>
+    <p>Les visiteurs ne voient qu'un aperçu : titre, domaine, type de porteur, ville et tranche de budget. Le détail du projet et les contreparties sont réservés aux sponsors validés.</p>
+  </div>
+  <div class="carte carte-info">
+    <h2>{% icone "badge-check" 22 %} Un même email, deux comptes</h2>
+    <p>Le type de compte est définitif. Pour être à la fois porteur et sponsor, créez deux comptes avec le même email : un de chaque type.</p>
+  </div>
+</div>
 
-<h2>Vos idées sont protégées</h2>
-<p>Les visiteurs ne voient qu'un aperçu : titre, domaine, type de porteur, ville et tranche de budget. Le détail du projet et les contreparties sont réservés aux sponsors validés.</p>
-
-<h2>Un même email, deux comptes</h2>
-<p>Le type de compte est définitif. Pour être à la fois porteur et sponsor, créez deux comptes avec le même email : un de chaque type.</p>
-
-<div class="hero-actions">
-  <a class="bouton" href="{% url 'comptes:inscription' %}?type=porteur">Je porte un projet</a>
-  <a class="bouton bouton-secondaire" href="{% url 'comptes:inscription' %}?type=sponsor">Je suis sponsor</a>
+<div class="bandeau-cta">
+  <h2>Prêt à commencer ?</h2>
+  <p>Créez votre compte en quelques minutes. Un administrateur le valide avant votre première connexion.</p>
+  <div class="hero-actions">
+    <a class="bouton bouton-clair bouton-grand" href="{% url 'comptes:inscription' %}?type=porteur">Je porte un projet</a>
+    <a class="bouton bouton-contour-clair bouton-grand" href="{% url 'comptes:inscription' %}?type=sponsor">Je suis sponsor</a>
+  </div>
 </div>
 {% endblock %}

@@ -12,7 +12,7 @@ def projets_publics():
     return (Projet.objects
             .filter(statut=StatutProjet.PUBLIE, porteur__statut=StatutCompte.VALIDE)
             .select_related("porteur__profil_porteur")
-            .prefetch_related("domaines", "contreparties"))
+            .prefetch_related("domaines", "contreparties", "images"))
 
 
 def normaliser(texte):

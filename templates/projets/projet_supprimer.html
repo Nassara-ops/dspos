@@ -2,6 +2,7 @@
 {% block titre %}Supprimer le projet · DSPOS{% endblock %}
 
 {% block contenu %}
+<div class="carte carte-auth">
 <h1>Supprimer le projet</h1>
 <p>Voulez-vous vraiment supprimer le projet <strong>« {{ projet.titre }} »</strong> ?</p>
 <p>Ses contreparties, ses images et les manifestations d'intérêt reçues seront supprimées. Cette action est définitive.</p>
@@ -12,4 +13,5 @@
     <a class="bouton bouton-secondaire" href="{% url 'mes_projets' %}">Annuler</a>
   </div>
 </form>
+</div>
 {% endblock %}

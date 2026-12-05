@@ -2,7 +2,9 @@
 {% block titre %}Mot de passe modifié · DSPOS{% endblock %}
 
 {% block contenu %}
-<h1>Mot de passe modifié</h1>
-<p>Votre nouveau mot de passe est enregistré. Vous pouvez maintenant vous connecter.</p>
-<p><a href="{% url 'comptes:connexion' %}">Se connecter</a></p>
+<div class="carte carte-auth">
+  <h1>Mot de passe modifié</h1>
+  <p>Votre nouveau mot de passe est enregistré. Vous pouvez maintenant vous connecter.</p>
+  <a class="bouton" href="{% url 'comptes:connexion' %}">Se connecter</a>
+</div>
 {% endblock %}

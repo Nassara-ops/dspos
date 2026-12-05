@@ -2,7 +2,10 @@
 {% block titre %}Mon espace · DSPOS{% endblock %}
 
 {% block contenu %}
-<h1>Mon espace</h1>
-<p>Bonjour {{ user.nom_complet }} (compte {{ user.get_type_compte_display|lower }}).</p>
-<p><em>Page provisoire : le catalogue complet et vos manifestations d'intérêt arrivent aux étapes 7 et 8. En attendant, vous pouvez <a href="{% url 'catalogue' %}">parcourir le catalogue</a>.</em></p>
+<div class="carte carte-auth">
+  <h1>Mon espace</h1>
+  <p>Bonjour {{ user.nom_complet }} (compte {{ user.get_type_compte_display|lower }}).</p>
+  <p><em>Page provisoire : vos manifestations d'intérêt arrivent à l'étape 8. En attendant, vous pouvez <a href="{% url 'catalogue' %}">parcourir le catalogue</a>.</em></p>
+  <a class="bouton" href="{% url 'catalogue' %}">Parcourir le catalogue</a>
+</div>
 {% endblock %}

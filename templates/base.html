@@ -1,4 +1,4 @@
-{% load static %}<!DOCTYPE html>
+{% load static icones %}<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
@@ -12,7 +12,7 @@
 
   <header class="entete">
     <div class="conteneur entete-interne">
-      <a class="logo" href="{% url 'accueil' %}">DSPOS</a>
+      <a class="logo" href="{% url 'accueil' %}"><span class="logo-marque" aria-hidden="true">D</span>DSPOS</a>
 
       <button type="button" class="burger" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
         <svg class="icone ico-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
@@ -33,7 +33,7 @@
             <a class="bouton bouton-secondaire" href="{% url 'comptes:mon_espace' %}">Mon espace</a>
             <form method="post" action="{% url 'comptes:deconnexion' %}" class="formulaire-en-ligne">
               {% csrf_token %}
-              <button type="submit" class="bouton-secondaire">Se déconnecter</button>
+              <button type="submit" class="bouton-fantome">Se déconnecter</button>
             </form>
           {% else %}
             <a class="bouton bouton-secondaire" href="{% url 'comptes:connexion' %}">Se connecter</a>
@@ -54,14 +54,33 @@
   </main>
 
   <footer class="pied">
-    <div class="conteneur pied-interne">
-      <p><strong>DSPOS</strong> · Plateforme de mise en relation entre porteurs de projets et sponsors en Tunisie</p>
-      <ul class="liens-pied">
-        <li><a href="{% url 'catalogue' %}">Catalogue</a></li>
-        <li><a href="{% url 'comment_ca_marche' %}">Comment ça marche</a></li>
-        <li><a href="{% url 'espace_sponsors' %}">Espace sponsors</a></li>
-      </ul>
-      <p class="petit">Projet universitaire · Sup'Com · année 2026/2027</p>
+    <div class="conteneur">
+      <div class="pied-interne">
+        <div>
+          <p><strong>DSPOS</strong></p>
+          <p>Plateforme de mise en relation entre porteurs de projets et sponsors en Tunisie.</p>
+        </div>
+        <nav aria-label="Découvrir">
+          <h2>Découvrir</h2>
+          <ul class="liens-pied">
+            <li><a href="{% url 'catalogue' %}">Catalogue</a></li>
+            <li><a href="{% url 'comment_ca_marche' %}">Comment ça marche</a></li>
+            <li><a href="{% url 'espace_sponsors' %}">Espace sponsors</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Compte">
+          <h2>Mon compte</h2>
+          <ul class="liens-pied">
+            {% if user.is_authenticated %}
+              <li><a href="{% url 'comptes:mon_espace' %}">Mon espace</a></li>
+            {% else %}
+              <li><a href="{% url 'comptes:connexion' %}">Se connecter</a></li>
+              <li><a href="{% url 'comptes:inscription' %}">S'inscrire</a></li>
+            {% endif %}
+          </ul>
+        </nav>
+      </div>
+      <div class="pied-bas"><p class="petit">Projet universitaire · Sup'Com · année 2026/2027</p></div>
     </div>
   </footer>
 

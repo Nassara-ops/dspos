@@ -3,12 +3,16 @@
 {% block titre %}Créer un compte · DSPOS{% endblock %}
 
 {% block contenu %}
-<h1>Créer un compte</h1>
-<p>Le type de compte est définitif. Pour être à la fois porteur et sponsor, créez deux comptes.</p>
+<div class="entete-inscription">
+  <h1>Créer un compte</h1>
+  <p class="chapeau">Le type de compte est définitif. Pour être à la fois porteur et sponsor, créez deux comptes.</p>
+</div>
 
 <form method="post" class="formulaire-large formulaire-inscription">
   {% csrf_token %}
 
+  <div class="colonnes-inscription">
+  <div class="colonne-commune">
   <fieldset class="bloc-commun">
     <legend>Informations communes</legend>
     {% include "comptes/_champ.html" with champ=form.type_compte %}
@@ -16,7 +20,9 @@
     {% include "comptes/_champ.html" with champ=form.email %}
     {% include "comptes/_champ.html" with champ=form.mot_de_passe %}
   </fieldset>
+  </div>
 
+  <div class="colonne-type">
   <fieldset id="bloc-porteur">
     <legend>Si porteur de projet</legend>
     {% include "comptes/_champ.html" with champ=form.type_porteur %}
@@ -48,6 +54,8 @@
     {% include "comptes/_champ.html" with champ=form.budget_min %}
     {% include "comptes/_champ.html" with champ=form.budget_max %}
   </fieldset>
+  </div>
+  </div>
 
   <div class="actions-formulaire">
     <button type="submit">Créer mon compte</button>

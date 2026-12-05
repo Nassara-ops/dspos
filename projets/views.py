@@ -4,15 +4,24 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
 
 from comptes.decorateurs import porteur_requis, sponsor_requis
+from comptes.models import StatutCompte, TypeCompte, Utilisateur
 
 from .forms import MESSAGES_PALIERS, FiltresCatalogueForm, ProjetForm, fabrique_paliers
+from .images import reduire_image
 from .models import ImageProjet, Projet, StatutProjet
 from .selecteurs import projets_publics, rechercher_projets
 
 
 # ---------- Pages publiques ----------
 def accueil(request):
-    return render(request, "accueil.html", {"projets_recents": projets_publics()[:3]})
+    comptes_valides = Utilisateur.objects.filter(statut=StatutCompte.VALIDE)
+    statistiques = {
+        "projets": projets_publics().count(),
+        "porteurs": comptes_valides.filter(type_compte=TypeCompte.PORTEUR).count(),
+        "sponsors": comptes_valides.filter(type_compte=TypeCompte.SPONSOR).count(),
+    }
+    return render(request, "accueil.html", {
+        "projets_recents": projets_publics()[:3], "statistiques": statistiques})
 
 
 def catalogue(request):
@@ -126,7 +135,7 @@ def _enregistrer(request, form, paliers, action, statut_avant):
     paliers.save()
 
     for image in form.cleaned_data["images"]:
-        ImageProjet.objects.create(projet=projet, image=image)
+        ImageProjet.objects.create(projet=projet, image=reduire_image(image))
     for image in form.cleaned_data.get("images_a_retirer", []):
         image.image.delete(save=False)
         image.delete()
